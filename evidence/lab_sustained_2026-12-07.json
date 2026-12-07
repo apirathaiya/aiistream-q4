@@ -1,0 +1,66 @@
+{
+ "what": "Sustained decode on a fanless MacBook Air: four separate processes in the order A B B A. Each: 240 s rest, then 360 s of continuous generation cycling 12 prompts (72-token blocks, the first 10 tokens of each block untimed). Figures are the blocks after the first 180 s of load. A = the lab build with the expert pool only (32 slots, the predecessor of this engine); B = this engine's method (32 slots).",
+ "machine": "Apple M5 MacBook Air (no fan), 16 GB, macOS 27.2, mlx 0.32.3",
+ "date": "2026-12-07",
+ "runs": {
+  "s8_A1": {
+   "engine": "pool only, run 1",
+   "blocks_after_180s": 23,
+   "decode_tok_s_median": 11.75,
+   "decode_tok_s_min": 10.58,
+   "decode_tok_s_max": 14.25,
+   "gpu_mhz_median": 1269,
+   "gpu_energy_mj_per_token_median": 308,
+   "logits_stable_over_run": true,
+   "mlx_peak_mb": 4250
+  },
+  "s8_B1": {
+   "engine": "AiiStream Q4, run 1",
+   "blocks_after_180s": 29,
+   "decode_tok_s_median": 15.67,
+   "decode_tok_s_min": 13.82,
+   "decode_tok_s_max": 18.85,
+   "gpu_mhz_median": 1136,
+   "gpu_energy_mj_per_token_median": 240,
+   "logits_stable_over_run": true,
+   "mlx_peak_mb": 4250
+  },
+  "s8_B2": {
+   "engine": "AiiStream Q4, run 2",
+   "blocks_after_180s": 29,
+   "decode_tok_s_median": 16.93,
+   "decode_tok_s_min": 11.59,
+   "decode_tok_s_max": 20.05,
+   "gpu_mhz_median": 1300,
+   "gpu_energy_mj_per_token_median": 264,
+   "logits_stable_over_run": true,
+   "mlx_peak_mb": 4250
+  },
+  "s8_A2": {
+   "engine": "pool only, run 2",
+   "blocks_after_180s": 24,
+   "decode_tok_s_median": 13.17,
+   "decode_tok_s_min": 10.21,
+   "decode_tok_s_max": 16.21,
+   "gpu_mhz_median": 1322.5,
+   "gpu_energy_mj_per_token_median": 326,
+   "logits_stable_over_run": true,
+   "mlx_peak_mb": 4250
+  }
+ },
+ "paired_per_prompt_gain_B_vs_A_median_pct": 29.0,
+ "prompts_faster": "12 of 12",
+ "limits": [
+  "Produced with the author's lab harness, not included; the engine logic is the one in engine/ (lab variant name pool-async-nopf-native).",
+  "Other software was running (a desktop app used 40-50% of one CPU core).",
+  "Swap in use rose from 2.9 to 4.5 GB over the four processes (+1 GB during the last A run; cause not identified).",
+  "GPU energy from the unprivileged IOReport energy channel; CPU energy is not readable there.",
+  "Not independently reviewed."
+ ],
+ "source_sha256": {
+  "sustain_s8_A1.jsonl": "c9c0996e414d3bd869a1dee48a5f725d77a14d5d8d825659e27afb26d995d3c4",
+  "sustain_s8_B1.jsonl": "4fd16c32b2eeb8e371bc87de9f864ff6386acc94f664853e82fc43fee1112ed4",
+  "sustain_s8_B2.jsonl": "acd1fa2fa0893a3b08a4371384b0f652ded85f8886e791b18889b1708d767dd5",
+  "sustain_s8_A2.jsonl": "769bd9c8d6db639afbd742120de41a8e9a7194e709e6339e05628e03622291d0"
+ }
+}

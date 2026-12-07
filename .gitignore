@@ -1,0 +1,8 @@
+model/checkpoint/*
+!model/checkpoint/.gitkeep
+third_party/
+engine/build/
+bench-results/
+__pycache__/
+*.pyc
+.venv/

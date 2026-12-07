@@ -1,0 +1,35 @@
+{
+ "what": "Time to first token by prompt length, one process, modes in order A B B A from emptied pools; the first 8 generated tokens' logits identical in all runs. 'without' = plain on-demand prefill, 'with' = whole-stack prefill reads.",
+ "machine": "Apple M5 MacBook Air (no fan), 16 GB, macOS 27.2, mlx 0.32.3",
+ "date": "2026-12-07",
+ "ttft_s": {
+  "256": {
+   "without": 5.77,
+   "with": 3.33,
+   "logits_equal": true
+  },
+  "1024": {
+   "without": 6.96,
+   "with": 4.15,
+   "logits_equal": true
+  },
+  "2048": {
+   "without": 8.82,
+   "with": 5.48,
+   "logits_equal": true
+  },
+  "4096": {
+   "without": 16.66,
+   "with": 10.15,
+   "logits_equal": true
+  }
+ },
+ "mlx_peak_mb": 7305,
+ "limits": [
+  "Lab harness, not included. Same method as engine/ (lab name -stack).",
+  "Single session; SSD/file-cache state not controlled beyond the A B B A order."
+ ],
+ "source_sha256": {
+  "prefill_r4.json": "b1e31583db2c8277687f5acb382280a8bb5e09125ba8c927c6ffcfb6bb38874a"
+ }
+}

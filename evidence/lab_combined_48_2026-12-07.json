@@ -1,0 +1,30 @@
+{
+ "what": "Combined engine (48 slots, whole-stack prefill): identity on the 9 cases against the stock reference, and a 400-token greedy decode after a ~2.9K-token prompt (sparse-attention regime) compared step by step with plain on-demand streaming.",
+ "machine": "Apple M5 MacBook Air (no fan), 16 GB, macOS 27.2, mlx 0.32.3",
+ "date": "2026-12-07",
+ "identity": "9 cases, 108 steps: tokens and logits SHA-256 equal to the stock reference",
+ "soak_400_steps": {
+  "steps_compared": 400,
+  "first_differing_step": null,
+  "decode_tok_s_per_100": {
+   "direct": [
+    7.77,
+    7.91,
+    7.95
+   ],
+   "aiistream_48": [
+    13.64,
+    13.71,
+    13.39
+   ]
+  }
+ },
+ "mlx_peak_mb_at_2.9K_context": 8041,
+ "limits": [
+  "Lab harness, not included; same method as engine/.",
+  "MLX peak 8.0 GB leaves under 1 GB of the author's 9 GB budget; 32 slots peaked at 6.9 GB in the same cases."
+ ],
+ "source_sha256": {
+  "soak": "887a0d9bb63aa55f35d025ce5e8f391b0f13f92798079437a36d05b0af56cf59"
+ }
+}

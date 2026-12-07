@@ -1,0 +1,20 @@
+AiiStream Q4
+Copyright 2026 apirathaiya
+
+This product includes software developed by apirathaiya (AiiStream Q4).
+
+Licensed under the Apache License, Version 2.0 (see LICENSE). Commercial use, modification
+and redistribution are permitted. Under Section 4(d) of the License, any distribution of this
+work or of a derivative work must retain the attribution notices in this NOTICE file.
+Credit "AiiStream Q4 by apirathaiya" in your documentation or in your about/credits screen.
+
+Third-party components:
+- MLX and mlx-lm (Apple, MIT License), not redistributed. The engine imports mlx-lm's Qwen4
+  (qwen4_exp) model definition and switch-layer utilities.
+- patches/mlx-lm-qwen4.patch is a diff of mlx-lm source files (MIT License, Copyright Apple
+  Inc.), taken from ml-explore/mlx-lm pull request #2140; it is redistributed under that
+  license. scripts/make_golden.py adapts mlx-lm's stock modules without changing what they
+  compute.
+- Qwen4-35B-A3B weights (Qwen team; text-only 4-bit MLX conversion by mlx-community, Apache
+  License 2.0). They are downloaded separately by scripts/download_model.sh and remain under
+  their own license.

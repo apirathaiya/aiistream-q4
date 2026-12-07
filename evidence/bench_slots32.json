@@ -1,0 +1,251 @@
+{
+ "producer": "bench (slots 32)",
+ "mlx": "0.32.3",
+ "mlx_lm": "0.32.1.dev0",
+ "checkpoint": "mlx-community/Qwen4-35B-A3B-4bit-text",
+ "revision": "a273992c21ffb7ce7fdfd67c360a6497d5bb364f",
+ "machine": {
+  "chip": "Apple M5",
+  "memory_gb": 16,
+  "macos": "27.2"
+ },
+ "cases": [],
+ "tokens": 64,
+ "heat_s": 120,
+ "runs": [
+  {
+   "prompt": "essay",
+   "mode": "direct",
+   "ttft_s": 1.779,
+   "decode_tok_s": 6.37
+  },
+  {
+   "prompt": "essay",
+   "mode": "aiistream",
+   "ttft_s": 1.915,
+   "decode_tok_s": 11.76
+  },
+  {
+   "prompt": "essay",
+   "mode": "aiistream",
+   "ttft_s": 1.936,
+   "decode_tok_s": 13.57
+  },
+  {
+   "prompt": "essay",
+   "mode": "direct",
+   "ttft_s": 1.875,
+   "decode_tok_s": 6.7
+  },
+  {
+   "prompt": "code",
+   "mode": "aiistream",
+   "ttft_s": 2.59,
+   "decode_tok_s": 12.76
+  },
+  {
+   "prompt": "code",
+   "mode": "direct",
+   "ttft_s": 2.028,
+   "decode_tok_s": 6.85
+  },
+  {
+   "prompt": "code",
+   "mode": "direct",
+   "ttft_s": 1.853,
+   "decode_tok_s": 7.01
+  },
+  {
+   "prompt": "code",
+   "mode": "aiistream",
+   "ttft_s": 2.084,
+   "decode_tok_s": 13.69
+  },
+  {
+   "prompt": "thai",
+   "mode": "direct",
+   "ttft_s": 1.124,
+   "decode_tok_s": 7.37
+  },
+  {
+   "prompt": "thai",
+   "mode": "aiistream",
+   "ttft_s": 1.319,
+   "decode_tok_s": 15.37
+  },
+  {
+   "prompt": "thai",
+   "mode": "aiistream",
+   "ttft_s": 0.937,
+   "decode_tok_s": 14.88
+  },
+  {
+   "prompt": "thai",
+   "mode": "direct",
+   "ttft_s": 1.122,
+   "decode_tok_s": 7.33
+  },
+  {
+   "prompt": "mail",
+   "mode": "aiistream",
+   "ttft_s": 2.151,
+   "decode_tok_s": 14.29
+  },
+  {
+   "prompt": "mail",
+   "mode": "direct",
+   "ttft_s": 2.005,
+   "decode_tok_s": 7.24
+  },
+  {
+   "prompt": "mail",
+   "mode": "direct",
+   "ttft_s": 2.108,
+   "decode_tok_s": 7.48
+  },
+  {
+   "prompt": "mail",
+   "mode": "aiistream",
+   "ttft_s": 2.075,
+   "decode_tok_s": 14.43
+  },
+  {
+   "prompt": "math",
+   "mode": "direct",
+   "ttft_s": 2.99,
+   "decode_tok_s": 7.34
+  },
+  {
+   "prompt": "math",
+   "mode": "aiistream",
+   "ttft_s": 2.681,
+   "decode_tok_s": 13.93
+  },
+  {
+   "prompt": "math",
+   "mode": "aiistream",
+   "ttft_s": 2.49,
+   "decode_tok_s": 13.65
+  },
+  {
+   "prompt": "math",
+   "mode": "direct",
+   "ttft_s": 2.439,
+   "decode_tok_s": 7.14
+  },
+  {
+   "prompt": "story",
+   "mode": "aiistream",
+   "ttft_s": 1.188,
+   "decode_tok_s": 15.08
+  },
+  {
+   "prompt": "story",
+   "mode": "direct",
+   "ttft_s": 1.307,
+   "decode_tok_s": 7.24
+  },
+  {
+   "prompt": "story",
+   "mode": "direct",
+   "ttft_s": 1.519,
+   "decode_tok_s": 7.23
+  },
+  {
+   "prompt": "story",
+   "mode": "aiistream",
+   "ttft_s": 1.575,
+   "decode_tok_s": 15.02
+  }
+ ],
+ "long": [
+  {
+   "prompt_tokens": 1024,
+   "mode": "direct",
+   "ttft_s": 7.361
+  },
+  {
+   "prompt_tokens": 1024,
+   "mode": "aiistream",
+   "ttft_s": 4.614
+  },
+  {
+   "prompt_tokens": 1024,
+   "mode": "aiistream",
+   "ttft_s": 4.756
+  },
+  {
+   "prompt_tokens": 1024,
+   "mode": "direct",
+   "ttft_s": 7.691
+  },
+  {
+   "prompt_tokens": 2048,
+   "mode": "direct",
+   "ttft_s": 11.763
+  },
+  {
+   "prompt_tokens": 2048,
+   "mode": "aiistream",
+   "ttft_s": 8.155
+  },
+  {
+   "prompt_tokens": 2048,
+   "mode": "aiistream",
+   "ttft_s": 8.087
+  },
+  {
+   "prompt_tokens": 2048,
+   "mode": "direct",
+   "ttft_s": 12.911
+  },
+  {
+   "prompt_tokens": 4096,
+   "mode": "direct",
+   "ttft_s": 23.893
+  },
+  {
+   "prompt_tokens": 4096,
+   "mode": "aiistream",
+   "ttft_s": 13.423
+  },
+  {
+   "prompt_tokens": 4096,
+   "mode": "aiistream",
+   "ttft_s": 12.928
+  },
+  {
+   "prompt_tokens": 4096,
+   "mode": "direct",
+   "ttft_s": 22.049
+  }
+ ],
+ "summary": {
+  "decode_tok_s_median": {
+   "direct": 7.24,
+   "aiistream": 14.07
+  },
+  "paired_gain_median_pct": 94.5,
+  "prompts_faster": "6 of 6",
+  "tokens_identical": true,
+  "mlx_peak_mb": 7234,
+  "swap_used_mb": {
+   "before": 5295.56,
+   "after": 5346.88
+  },
+  "long_prompt_ttft_s": {
+   "1024": {
+    "direct": 7.526,
+    "aiistream": 4.6850000000000005
+   },
+   "2048": {
+    "direct": 12.337,
+    "aiistream": 8.120999999999999
+   },
+   "4096": {
+    "direct": 22.971,
+    "aiistream": 13.1755
+   }
+  }
+ }
+}

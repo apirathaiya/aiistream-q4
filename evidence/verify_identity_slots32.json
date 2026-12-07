@@ -1,0 +1,134 @@
+{
+ "producer": "verify_identity (slots 32)",
+ "mlx": "0.32.3",
+ "mlx_lm": "0.32.1.dev0",
+ "checkpoint": "mlx-community/Qwen4-35B-A3B-4bit-text",
+ "revision": "a273992c21ffb7ce7fdfd67c360a6497d5bb364f",
+ "machine": {
+  "chip": "Apple M5",
+  "memory_gb": 16,
+  "macos": "27.2"
+ },
+ "cases": [],
+ "modes": {
+  "direct": {
+   "cases": [
+    {
+     "id": "g_en",
+     "steps": 12,
+     "equal": true,
+     "seconds": 2.4
+    },
+    {
+     "id": "g_th",
+     "steps": 12,
+     "equal": true,
+     "seconds": 1.9
+    },
+    {
+     "id": "g_code",
+     "steps": 12,
+     "equal": true,
+     "seconds": 2.5
+    },
+    {
+     "id": "g_repeat",
+     "steps": 12,
+     "equal": true,
+     "seconds": 1.8
+    },
+    {
+     "id": "s_story",
+     "steps": 12,
+     "equal": true,
+     "seconds": 2.1
+    },
+    {
+     "id": "s_list",
+     "steps": 12,
+     "equal": true,
+     "seconds": 2.0
+    },
+    {
+     "id": "m_block",
+     "steps": 12,
+     "equal": true,
+     "seconds": 6.7
+    },
+    {
+     "id": "l_sparse",
+     "steps": 12,
+     "equal": true,
+     "seconds": 14.4
+    },
+    {
+     "id": "l_sparse_seeded",
+     "steps": 12,
+     "equal": true,
+     "seconds": 14.6
+    }
+   ],
+   "mlx_peak_mb": 6276
+  },
+  "aiistream": {
+   "cases": [
+    {
+     "id": "g_en",
+     "steps": 12,
+     "equal": true,
+     "seconds": 1.6
+    },
+    {
+     "id": "g_th",
+     "steps": 12,
+     "equal": true,
+     "seconds": 1.3
+    },
+    {
+     "id": "g_code",
+     "steps": 12,
+     "equal": true,
+     "seconds": 2.2
+    },
+    {
+     "id": "g_repeat",
+     "steps": 12,
+     "equal": true,
+     "seconds": 1.2
+    },
+    {
+     "id": "s_story",
+     "steps": 12,
+     "equal": true,
+     "seconds": 1.7
+    },
+    {
+     "id": "s_list",
+     "steps": 12,
+     "equal": true,
+     "seconds": 1.6
+    },
+    {
+     "id": "m_block",
+     "steps": 12,
+     "equal": true,
+     "seconds": 4.2
+    },
+    {
+     "id": "l_sparse",
+     "steps": 12,
+     "equal": true,
+     "seconds": 8.6
+    },
+    {
+     "id": "l_sparse_seeded",
+     "steps": 12,
+     "equal": true,
+     "seconds": 8.2
+    }
+   ],
+   "mlx_peak_mb": 6837
+  }
+ },
+ "failures": []
+}

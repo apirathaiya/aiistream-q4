@@ -1,0 +1,75 @@
+{
+ "producer": "verify_identity (slots 48)",
+ "mlx": "0.32.3",
+ "mlx_lm": "0.32.1.dev0",
+ "checkpoint": "mlx-community/Qwen4-35B-A3B-4bit-text",
+ "revision": "a273992c21ffb7ce7fdfd67c360a6497d5bb364f",
+ "machine": {
+  "chip": "Apple M5",
+  "memory_gb": 16,
+  "macos": "27.2"
+ },
+ "cases": [],
+ "modes": {
+  "aiistream": {
+   "cases": [
+    {
+     "id": "g_en",
+     "steps": 12,
+     "equal": true,
+     "seconds": 2.1
+    },
+    {
+     "id": "g_th",
+     "steps": 12,
+     "equal": true,
+     "seconds": 1.4
+    },
+    {
+     "id": "g_code",
+     "steps": 12,
+     "equal": true,
+     "seconds": 2.7
+    },
+    {
+     "id": "g_repeat",
+     "steps": 12,
+     "equal": true,
+     "seconds": 1.9
+    },
+    {
+     "id": "s_story",
+     "steps": 12,
+     "equal": true,
+     "seconds": 1.9
+    },
+    {
+     "id": "s_list",
+     "steps": 12,
+     "equal": true,
+     "seconds": 1.8
+    },
+    {
+     "id": "m_block",
+     "steps": 12,
+     "equal": true,
+     "seconds": 4.4
+    },
+    {
+     "id": "l_sparse",
+     "steps": 12,
+     "equal": true,
+     "seconds": 9.1
+    },
+    {
+     "id": "l_sparse_seeded",
+     "steps": 12,
+     "equal": true,
+     "seconds": 9.1
+    }
+   ],
+   "mlx_peak_mb": 7970
+  }
+ },
+ "failures": []
+}

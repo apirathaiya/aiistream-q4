@@ -1,0 +1,60 @@
+{
+ "what": "Pool size: separate processes per size, order 32 40 48 48 40 32, each after 240 s of heating, 6 prompts x 64 tokens from an empty pool; logits identical across all runs.",
+ "machine": "Apple M5 MacBook Air (no fan), 16 GB, macOS 27.2, mlx 0.32.3",
+ "date": "2026-12-07",
+ "runs": {
+  "s32_a": {
+   "decode_tok_s_median": 16.1605,
+   "mlx_peak_mb": 4250,
+   "swap_mb": [
+    4921.38,
+    4014.94
+   ]
+  },
+  "s32_b": {
+   "decode_tok_s_median": 15.8735,
+   "mlx_peak_mb": 4250,
+   "swap_mb": [
+    4347.69,
+    4890.62
+   ]
+  },
+  "s40_a": {
+   "decode_tok_s_median": 16.541,
+   "mlx_peak_mb": 4816,
+   "swap_mb": [
+    4014.94,
+    4295.69
+   ]
+  },
+  "s40_b": {
+   "decode_tok_s_median": 16.541,
+   "mlx_peak_mb": 4816,
+   "swap_mb": [
+    4658.81,
+    4355.69
+   ]
+  },
+  "s48_a": {
+   "decode_tok_s_median": 17.046,
+   "mlx_peak_mb": 5382,
+   "swap_mb": [
+    4295.69,
+    4600.94
+   ]
+  },
+  "s48_b": {
+   "decode_tok_s_median": 17.164,
+   "mlx_peak_mb": 5382,
+   "swap_mb": [
+    4560.94,
+    4666.81
+   ]
+  }
+ },
+ "result": "48 slots +6.7% over 32 (both runs above both 32-slot runs); 40 slots +3.3%.",
+ "limits": [
+  "Lab harness, not included.",
+  "Short generations (64 tokens)."
+ ]
+}
