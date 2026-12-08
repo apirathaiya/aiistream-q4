@@ -1,6 +1,6 @@
 {
  "what": "Combined engine (48 slots, whole-stack prefill): identity on the 9 cases against the stock reference, and a 400-token greedy decode after a ~2.9K-token prompt (sparse-attention regime) compared step by step with plain on-demand streaming.",
- "machine": "Apple M5 MacBook Air (no fan), 16 GB, macOS 27.2, mlx 0.32.3",
+ "machine": "Apple M5 MacBook Air, 16 GB, macOS 27.2, mlx 0.32.3",
  "date": "2026-12-07",
  "identity": "9 cases, 108 steps: tokens and logits SHA-256 equal to the stock reference",
  "soak_400_steps": {

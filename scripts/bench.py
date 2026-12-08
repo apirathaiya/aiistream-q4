@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Paired A/B benchmark: direct (plain on-demand streaming) vs aiistream, in one process.
 
-A fanless Mac slows down within a minute or two of continuous load, so the run first heats
+A laptop slows down within a minute or two of continuous load, so the run first heats
 the machine (--heat seconds of untimed generation on other prompts). Then, per prompt: one
 untimed warm-up, then the two modes in mirrored order (A B B A, the starting mode
 alternating by prompt), each from emptied pools. Per run:

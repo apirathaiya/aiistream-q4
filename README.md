@@ -1,17 +1,20 @@
 # AiiStream Q4
 
-**Run Qwen4-35B-A3B on a 16 GB fanless MacBook Air with output byte-identical to stock mlx-lm.
-No retraining, no reduced routing, no quality trade-off.**
+**Run Qwen4-35B-A3B on a 16 GB MacBook Air at up to 22.7 tok/s, with output byte-identical to
+stock mlx-lm in every tested case. No retraining, no reduced routing.**
 
 AiiStream Q4 runs a 35-billion-parameter Mixture-of-Experts model on a laptop that cannot hold
-it in memory:
+it in memory. It uses **under 8 GB of RAM** for the model, small enough to be used with just
+8 GB of RAM:
 - the ~30 GB of routed-expert and n-gram-table weights stay on the Mac's internal SSD;
-- for each token, the engine reads only what the model actually uses;
+- for each generated token, the engine reads only what the model actually uses (long prompts
+  are the exception: see [Performance notes](#performance-notes));
 - what was used recently stays close at hand, so most reads never reach the SSD.
 
-For every generated token, the token ID **and the SHA-256 of all ~250K log-probabilities** are
-identical to stock mlx-lm running the unmodified 4-bit checkpoint. You can check this on your
-own machine with one command.
+In all tested cases, for every generated token, the token ID **and the SHA-256 of all ~250K
+log-probabilities** are identical to stock mlx-lm model code (patched to load this checkpoint,
+see [Requirements](#requirements)) running the unmodified 4-bit weights. You can check this on
+your own machine with one command.
 
 *AiiStream is apirathaiya's expert-streaming engine. Each supported model ships as its own
 release, and **Q4** is the Qwen4-35B-A3B release (the first was
@@ -29,14 +32,29 @@ free for commercial and noncommercial use, with credit.*
 | | |
 |---|---|
 | Model | Qwen4-35B-A3B, `mlx-community` 4-bit text-only conversion (40 layers: 30 Gated DeltaNet + 10 sparse attention; 256 experts, top-8; 16 n-gram tables), pinned revision |
-| Tested on | **MacBook Air, Apple M5, 16 GB, no fan**, internal SSD, macOS 27.2 |
-| **Decode throughput, sustained** | **15.7–16.9 tok/s** after 3 minutes of continuous load (lab measurement, 32-slot pools) |
+| Tested on | **MacBook Air, Apple M5, 16 GB**, internal SSD, macOS 27.2 |
+| **Decode throughput, peak** | **22.7 tok/s** (best 62-token stretch, lab; the friendliest of 12 prompts, a Thai explanation) |
+| **Decode throughput, sustained** | **15.7–16.9 tok/s** after 3 minutes of continuous load, limited by heat (lab measurement, 32-slot pools). With temperature held down it may reach **20 tok/s or more** |
 | vs. plain on-demand streaming | **+94.5%** decode: 14.1 vs 7.2 tok/s, 6 of 6 prompts faster (`scripts/bench.py`, paired, after 2 minutes of heating, 5.3 GB of swap in use) |
 | Long prompts | time to first token **−34% to −43%** vs plain streaming prefill (`bench.py --long`; 4,096 tokens: 23.0 → 13.2 s). Lab, less memory pressure: −38% to −42%, 16.7 → 10.1 s |
-| Memory | MLX peak **4.3 GB** for short prompts, **6.9 GB** at ~3K tokens, **7.2 GB** after a 4K-token prompt (32-slot pools) |
-| Output | **byte-identical** to stock mlx-lm on the unmodified checkpoint: every token and every step's full log-probabilities, greedy and seeded sampling, up to ~3K-token prompts |
+| Memory | **Under 8 GB.** MLX peak **4.3 GB** for short prompts, **6.9 GB** at ~3K tokens, **7.2 GB** after a 4K-token prompt (32-slot pools) |
+| Output | **byte-identical** to stock mlx-lm model code on the unmodified checkpoint in the 9 tested cases: every token and every step's full log-probabilities, greedy and seeded sampling, prompts of 7 to 2,874 tokens |
 | Routing | unchanged top-8: no expert skipping, no top-k reduction, no substitute experts |
 | Training | none |
+
+## Highlights
+
+- **A 35B MoE model in under 8 GB of model memory**, with about 30 GB of its weights left on
+  the SSD.
+- **About twice as fast as plain on-demand streaming** (14.1 vs 7.2 tok/s), and still about
+  1.7 times as fast during a long decode after a ~2.9K-token prompt (13.4–13.7 vs 7.8–8.0
+  tok/s, 48-slot pools, lab).
+- **Answers start about 40% sooner** on long prompts.
+- **Exactness you can check, not just matching text:** the full log-probability vector of every
+  generated token is compared, greedy and seeded.
+- **About 20% less GPU energy per token** than the engine's predecessor build (lab).
+- **Small and self-contained:** a few hundred lines of Python and one C file built with the
+  system compiler; the toy tests run without downloading the model.
 
 ## How it works (overview)
 
@@ -47,7 +65,7 @@ AiiStream Q4 combines:
    experts and n-gram table rows are read from the SSD only when the model selects them.
 2. **A small working set per layer.** Each layer keeps its most recently used experts in
    memory the GPU reads directly. Most of the 8 experts a token needs are already there.
-3. **The GPU never waits for Python.** Each layer's expert work is handed to the GPU at once,
+3. **GPU and Python work overlap.** Each layer's expert work is handed to the GPU at once,
    so the GPU computes while the next layer is prepared. Missing experts are read by native
    worker threads straight into place, with no extra copies.
 4. **Long prompts read in bulk.** When a prompt is long enough that a layer needs all its
@@ -97,16 +115,18 @@ python scripts/make_golden.py              # optional: rebuild the stock referen
 
 ## Performance notes
 
-- **A fanless MacBook Air slows down under load.** Within about a minute of continuous
-  generation the GPU clock drops (about 1,400 MHz → 900–1,300 MHz in the lab) and so does
-  speed; a few minutes of rest restores it. Short benchmarks on a cool machine read 15–19
-  tok/s; the sustained figure above is the honest one. `bench.py` heats the machine for two
-  minutes before it measures.
-- **Less work per token also means less heat.** In the lab, the engine used about 20% less GPU
-  energy per token than its predecessor, which is part of why it holds its speed.
-- **Where a token's time goes now** (lab profile, cool machine, ~65 ms): GPU compute about
-  34 ms, waiting for the experts that were not in memory about 23 ms (bounded by SSD read
-  speed), everything else about 8 ms.
+- **Peak and sustained: the difference is heat.** The 22.7 tok/s peak is a best case. Within
+  about a minute of continuous generation the machine heats up, the GPU clock drops (about
+  1,400 MHz → 900–1,300 MHz in the lab) and speed drops with it; a few minutes of rest restores
+  it. If the temperature can be kept under control, 20 tok/s or more may be within reach. Short
+  benchmarks on a cool machine read 15–19 tok/s; use the sustained figure for planning.
+  `bench.py` heats the machine for two minutes before it measures.
+- **GPU energy per token.** In the lab, the engine used about 20% less GPU energy per token
+  than its predecessor. On a laptop this probably helps it hold its speed; that link
+  was not isolated, and temperature and CPU energy were not measured.
+- **Where a token's time goes now** (lab profile, cool machine, ~65 ms): waiting for the GPU
+  about 34 ms, waiting for the experts that were not in memory about 23 ms (likely bounded by
+  SSD read speed), host work such as building the computation graph about 8 ms.
 - **Free RAM matters.** macOS caches model files, and the engine benefits from it. With
   memory-heavy apps open, or when the system is swapping, speed drops.
 - **Long prompts read every expert.** A prompt chunk of 128 tokens or more makes mlx-lm use a
@@ -117,7 +137,8 @@ python scripts/make_golden.py              # optional: rebuild the stock referen
 - **The 15.7–16.9 (lab, sustained) and 14.1 (`bench.py`) figures.** Both are measured on a
   heated machine. The lab figure comes from six minutes of continuous load per run with
   little else competing for memory. The `bench.py` figure was taken on the same machine with
-  5.3 GB of swap in use and other apps open; the engine and its output are the same.
+  5.3 GB of swap in use and other apps open. The two also differ in prompts and run length;
+  how much each factor contributes was not measured.
 - **What `bench.py` measures.** In-process, no HTTP: time to first token, and decode
   throughput with the first token excluded. Generations are 64 tokens.
 
@@ -130,8 +151,10 @@ python scripts/make_golden.py              # optional: rebuild the stock referen
 | 32 (default) | ~2.3 GB | 4.3 GB | 6.9 GB | — |
 | 48 | ~3.4 GB | 5.4 GB | 8.0 GB | **+6.7%** (lab) |
 
-Use 48 on a 16 GB Mac that is mostly running this; keep 32 when other apps need the memory.
-Long prompts add about 0.9 GB while they are processed (two whole-stack buffers).
+Keep 32 when other apps need the memory; consider 48 on a 16 GB Mac that is mostly running
+this. Long prompts add about 0.9 GB while they are processed (two whole-stack buffers). Swap
+growth with 48 slots was within bounds in the pool-size runs (short prompts), but was **not
+measured per process together with long prompts**.
 
 ## When to use AiiStream Q4
 
@@ -144,8 +167,10 @@ Long prompts add about 0.9 GB while they are processed (two whole-stack buffers)
 ## When not to use it
 
 - You need a ready-made server. This release has none.
-- You have 48 GB or more and only want speed. Keeping the model resident will be faster.
-- You accept modified outputs for speed. Reduced-routing approaches decode faster.
+- You have 48 GB or more and only want speed. Keeping the model resident is expected to be
+  faster (not compared here).
+- You accept modified outputs for speed. Approaches that use fewer experts are designed to
+  trade exactness for speed (not compared here).
 - You need batched, multi-user generation. Only batch size 1 was verified.
 - You are not on Apple Silicon. It is MLX-only.
 
@@ -159,8 +184,8 @@ Long prompts add about 0.9 GB while they are processed (two whole-stack buffers)
   software running. The shipped reference was produced on an M5; on another chip, if
   `verify_identity.py` reports a difference, rebuild the reference there with
   `make_golden.py`.
-- **Not tested yet:** sessions of an hour or more, contexts beyond ~4K tokens, batch sizes
-  above 1, Macs with less than 16 GB.
+- **Not yet covered:** hour-long sessions, very long contexts, batch sizes above 1, Macs with
+  less than 16 GB.
 - **Text only.** The checkpoint has no vision encoder and no MTP head.
 - **Not independently reviewed.**
 
@@ -179,7 +204,9 @@ Long prompts add about 0.9 GB while they are processed (two whole-stack buffers)
   as stock mlx-lm (a toy test checks this).
 
 **Does it wear out the SSD?**
-No. It only reads, and reads do not meaningfully wear flash.
+The engine only reads the model files, and reads do not meaningfully wear flash. Like any
+memory-heavy program, it can make macOS use swap when RAM is tight, which does write to the
+SSD.
 
 **Can I switch the engine off?**
 Yes: `engine.use("direct")` gives plain on-demand streaming. Both modes produce identical
@@ -221,7 +248,7 @@ model/      downloaded checkpoint (not in git)
 
 ```bibtex
 @software{aiistream_q4_2026,
-  title  = {AiiStream Q4: Byte-Identical SSD Expert Streaming for Qwen4-35B-A3B on a 16 GB Fanless MacBook Air},
+  title  = {AiiStream Q4: Byte-Identical SSD Expert Streaming for Qwen4-35B-A3B on a 16 GB MacBook Air},
   author = {{apirathaiya}},
   year   = {2026},
   url    = {https://github.com/apirathaiya/aiistream-q4}

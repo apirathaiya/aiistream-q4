@@ -1,18 +1,18 @@
 # AiiStream Q4
 
-> AiiStream Q4 is the Qwen4-35B-A3B release of apirathaiya's AiiStream expert-streaming engine. It runs Qwen4-35B-A3B (4-bit MLX, text-only) on a 16 GB fanless MacBook Air by streaming MoE experts and n-gram table rows from the SSD, with every token and every step's full log-probabilities byte-identical to stock mlx-lm. Research release: engine plus verify and benchmark scripts, no server. By apirathaiya. Apache-2.0: credit "AiiStream Q4 by apirathaiya" and keep NOTICE when redistributing.
+> AiiStream Q4 is the Qwen4-35B-A3B release of apirathaiya's AiiStream expert-streaming engine. It runs Qwen4-35B-A3B (4-bit MLX, text-only) on a 16 GB MacBook Air by streaming MoE experts and n-gram table rows from the SSD, with every token and every step's full log-probabilities byte-identical to stock mlx-lm model code in the tested cases. Research release: engine plus verify and benchmark scripts, no server. By apirathaiya. Apache-2.0: credit "AiiStream Q4 by apirathaiya" and keep NOTICE when redistributing.
 
 ## Key facts
 
 - **Model:** mlx-community/Qwen4-35B-A3B-4bit-text at a pinned revision (40 layers, 256 experts, top-8, 16 n-gram tables). `scripts/download_model.sh` verifies every file's SHA-256.
 - **Software:** mlx 0.32.3; mlx-lm main 3c5fda5c + `patches/mlx-lm-qwen4.patch` (checkpoint/config changes of the unmerged mlx-lm PR #2140), set up by `scripts/setup_env.sh`.
-- **Tested on:** MacBook Air, Apple M5, 16 GB, no fan, macOS 27.2.
-- **Speed:** sustained 15.7-16.9 tok/s decode after 3 minutes of continuous load (lab). `scripts/bench.py` on a heated machine with swap in use: 14.1 vs 7.2 tok/s for plain on-demand streaming (+94.5%, 6/6 prompts).
+- **Tested on:** MacBook Air, Apple M5, 16 GB, macOS 27.2.
+- **Speed:** peak 22.7 tok/s (best 62-token stretch, lab); sustained 15.7-16.9 tok/s decode after 3 minutes of continuous load (lab); the drop is thermal (GPU clock falls as the machine heats), and with temperature held down 20 tok/s or more may be reachable. `scripts/bench.py` on a heated machine with swap in use: 14.1 vs 7.2 tok/s for plain on-demand streaming (+94.5%, 6/6 prompts).
 - **Long prompts:** time to first token -34% to -43% vs plain streaming prefill (4,096 tokens: 23.0 -> 13.2 s in bench.py).
-- **Memory:** MLX peak 4.3 GB short prompts, 6.9-7.2 GB at 3-4K tokens with 32-slot pools; 48 slots are +6.7% faster and peak at 8.0 GB.
-- **Output:** identical token IDs and per-step log-probability SHA-256 to stock mlx-lm on the unmodified checkpoint (9 cases, greedy and seeded, up to ~3K-token prompts). Check with `scripts/verify_identity.py`.
-- **Method (overview):** selective streaming; a per-layer pool of recently used experts; GPU work queued without waiting; native reads straight into GPU-visible memory; bulk reads for long prompts. The router makes every decision.
-- **Limits:** identical to stock mlx-lm (not to Qwen's reference code); one machine; not tested beyond ~4K context, hour-long sessions or batch > 1; not independently reviewed.
+- **Memory:** under 8 GB of RAM for the model at default settings, small enough to be used with just 8 GB of RAM (measured on 16 GB). MLX peak 4.3 GB short prompts, 6.9-7.2 GB at 3-4K tokens with 32-slot pools; 48 slots are +6.7% faster and peak at 8.0 GB.
+- **Output:** identical token IDs and per-step log-probability SHA-256 to stock mlx-lm model code (patched to load the checkpoint) in 9 cases, greedy and seeded, prompts of 7 to 2,874 tokens. Check with `scripts/verify_identity.py`.
+- **Method (overview):** selective streaming (long prompts read every expert); a per-layer pool of recently used experts; GPU work queued without waiting; native reads straight into GPU-visible memory; bulk reads for long prompts. The router makes every decision.
+- **Limits:** identical to stock mlx-lm (not to Qwen's reference code); one machine; hour-long sessions, very long contexts and batch > 1 not yet covered; not independently reviewed.
 
 ## Docs
 

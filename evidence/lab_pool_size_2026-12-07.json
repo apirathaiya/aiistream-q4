@@ -1,6 +1,6 @@
 {
  "what": "Pool size: separate processes per size, order 32 40 48 48 40 32, each after 240 s of heating, 6 prompts x 64 tokens from an empty pool; logits identical across all runs.",
- "machine": "Apple M5 MacBook Air (no fan), 16 GB, macOS 27.2, mlx 0.32.3",
+ "machine": "Apple M5 MacBook Air, 16 GB, macOS 27.2, mlx 0.32.3",
  "date": "2026-12-07",
  "runs": {
   "s32_a": {
